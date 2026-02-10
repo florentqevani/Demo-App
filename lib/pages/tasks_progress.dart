@@ -1,0 +1,208 @@
+import 'package:flutter/material.dart';
+import '../models/tasks.dart';
+import '../models/subtasks.dart';
+import '../widgets/task_card.dart';
+import 'add_tasks.dart';
+
+class TaskProgressPage extends StatefulWidget {
+  const TaskProgressPage({Key? key}) : super(key: key);
+
+  @override
+  State<TaskProgressPage> createState() => _TaskProgressPageState();
+}
+
+class _TaskProgressPageState extends State<TaskProgressPage> {
+  // Tasks list
+  final List<Task> _tasks = [
+    Task(
+      title: 'Project Setup',
+      subtasks: [
+        SubTask(title: 'Initialize repository'),
+        SubTask(title: 'Set up development environment'),
+        SubTask(title: 'Install dependencies'),
+      ],
+    ),
+    Task(
+      title: 'Design Phase',
+      subtasks: [
+        SubTask(title: 'Create wireframes'),
+        SubTask(title: 'Design mockups'),
+        SubTask(title: 'Get client approval'),
+      ],
+    ),
+  ];
+
+  // Calculate overall progress
+  double get _overallProgress {
+    if (_tasks.isEmpty) return 0.0;
+    double totalProgress = _tasks.fold(0.0, (sum, task) => sum + task.progress);
+    return totalProgress / _tasks.length;
+  }
+
+  // Navigate to add task page
+  void _navigateToAddTask() async {
+    final result = await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const AddTaskPage(),
+      ),
+    );
+
+    // Add the new task if returned
+    if (result != null && result is Task) {
+      setState(() {
+        _tasks.add(result);
+      });
+    }
+  }
+
+  // Delete a task
+  void _deleteTask(int index) {
+    setState(() {
+      _tasks.removeAt(index);
+    });
+  }
+
+  // Toggle task expansion
+  void _toggleTaskExpansion(int index) {
+    setState(() {
+      _tasks[index].isExpanded = !_tasks[index].isExpanded;
+    });
+  }
+
+  // Toggle subtask completion
+  void _toggleSubtask(int taskIndex, int subtaskIndex) {
+    setState(() {
+      _tasks[taskIndex].subtasks[subtaskIndex].isCompleted =
+          !_tasks[taskIndex].subtasks[subtaskIndex].isCompleted;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Task Progress Tracker'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: _navigateToAddTask,
+            tooltip: 'Add Task',
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          // Overall progress section
+          Container(
+            padding: const EdgeInsets.all(16),
+            color: Colors.blue.shade50,
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      'Overall Progress',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      '${(_overallProgress * 100).toInt()}%',
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                LinearProgressIndicator(
+                  value: _overallProgress,
+                  minHeight: 12,
+                  backgroundColor: Colors.grey[300],
+                  valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
+                ),
+              ],
+            ),
+          ),
+
+          // Task list
+          Expanded(
+            child: _tasks.isEmpty
+                ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.task_outlined,
+                          size: 80,
+                          color: Colors.grey[400],
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'No tasks yet',
+                          style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.grey[600],
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        ElevatedButton.icon(
+                          onPressed: _navigateToAddTask,
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Your First Task'),
+                        ),
+                      ],
+                    ),
+                  )
+                : ListView.builder(
+                    itemCount: _tasks.length,
+                    itemBuilder: (context, index) {
+                      return TaskCard(
+                        task: _tasks[index],
+                        taskIndex: index,
+                        onToggleExpansion: () => _toggleTaskExpansion(index),
+                        onToggleSubtask: (subtaskIndex) =>
+                            _toggleSubtask(index, subtaskIndex),
+                        onDelete: () => _showDeleteDialog(index),
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: _navigateToAddTask,
+        child: const Icon(Icons.add),
+        tooltip: 'Add Task',
+      ),
+    );
+  }
+
+  void _showDeleteDialog(int index) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete Task'),
+        content: Text('Are you sure you want to delete "${_tasks[index].title}"?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              _deleteTask(index);
+              Navigator.pop(context);
+            },
+            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+          ),
+        ],
+      ),
+    );
+  }
+}
