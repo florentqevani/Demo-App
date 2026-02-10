@@ -83,13 +83,7 @@ class _TaskProgressPageState extends State<TaskProgressPage> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Task Progress Tracker'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
-            onPressed: _navigateToAddTask,
-            tooltip: 'Add Task',
-          ),
-        ],
+        
       ),
       body: Column(
         children: [
