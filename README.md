@@ -1,21 +1,22 @@
-# demo_flutter
+# Task Progress Tracker
 
-A new Flutter project designed to help you in everyday tasks.
+A Flutter application for tracking tasks and subtasks with visual progress indicators.
 
-## How to run this project
+## Features
 
-This Project runs localy in your device. 
-Just clone the repository and use VS Code and Andoid Studio to run this Flutter App.
+- Create tasks with multiple subtasks
+- Track progress with visual indicators
+- Mark subtasks as complete with checkboxes
+- Expandable/collapsible task cards
+- Overall progress tracking
+- Delete tasks with confirmation
 
-Get Materials here 
-https://code.visualstudio.com/
-https://developer.android.com/studio
+## Getting Started
 
-Task Tracker is an App that helps you keep track of your daily tasks.
-In this App you can add, delete and check your tasks progress.
+1. Clone this repository
+2. Run `flutter pub get`
+3. Run `flutter run`
 
-If the App takes to long to run:
-1. Cancel the proces 'Ctrl+C'
-2. Clear cache data 'flutter clean'
-3. Rerun flutter app 'flutter run'
+## Screenshots
 
+(Add screenshots here)

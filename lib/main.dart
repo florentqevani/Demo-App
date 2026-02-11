@@ -11,9 +11,13 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Task Progress',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      title: 'Task Progress Tracker',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+        useMaterial3: true,
+      ),
       home: const TaskProgressPage(),
+      debugShowCheckedModeBanner: false,
     );
   }
 }

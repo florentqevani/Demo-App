@@ -5,8 +5,9 @@ class TaskCard extends StatelessWidget {
   final Task task;
   final int taskIndex;
   final VoidCallback onToggleExpansion;
-  final Function(int) onToggleSubtask;
+  final Future<void> Function(int) onToggleSubtask;
   final VoidCallback onDelete;
+  final VoidCallback onEdit;
 
   const TaskCard({
     Key? key,
@@ -15,6 +16,7 @@ class TaskCard extends StatelessWidget {
     required this.onToggleExpansion,
     required this.onToggleSubtask,
     required this.onDelete,
+    required this.onEdit,
   }) : super(key: key);
 
   @override
@@ -82,10 +84,18 @@ class TaskCard extends StatelessWidget {
                     ),
                   ),
 
+                  // Edit button
+                  IconButton(
+                    icon: const Icon(Icons.edit_outlined, color: Colors.blue),
+                    onPressed: onEdit,
+                    tooltip: 'Edit Task',
+                  ),
+
                   // Delete button
                   IconButton(
                     icon: const Icon(Icons.delete_outline, color: Colors.red),
                     onPressed: onDelete,
+                    tooltip: 'Delete Task',
                   ),
                 ],
               ),
