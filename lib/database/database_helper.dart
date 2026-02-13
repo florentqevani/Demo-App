@@ -19,11 +19,7 @@ class DatabaseHelper {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: _createDB,
-    );
+    return await openDatabase(path, version: 1, onCreate: _createDB);
   }
 
   Future _createDB(Database db, int version) async {
@@ -31,7 +27,7 @@ class DatabaseHelper {
     const textType = 'TEXT NOT NULL';
     const integerType = 'INTEGER NOT NULL';
 
-    // Create tasks table
+    //Create tasks table
     await db.execute('''
       CREATE TABLE tasks (
         id $idType,
@@ -39,7 +35,7 @@ class DatabaseHelper {
       )
     ''');
 
-    // Create subtasks table
+    //Create subtasks table
     await db.execute('''
       CREATE TABLE subtasks (
         id $idType,
@@ -51,15 +47,15 @@ class DatabaseHelper {
     ''');
   }
 
-  // Create a new task
+  //Create a new task
   Future<Task> createTask(Task task) async {
     final db = await instance.database;
-    
-    // Insert task
+
+    //Insert task
     final taskId = await db.insert('tasks', task.toMap());
     task.id = taskId;
 
-    // Insert subtasks
+    //Insert subtasks
     for (var subtask in task.subtasks) {
       subtask.taskId = taskId;
       final subtaskId = await db.insert('subtasks', subtask.toMap());
@@ -69,28 +65,30 @@ class DatabaseHelper {
     return task;
   }
 
-  // Read all tasks
+  //Read all tasks
   Future<List<Task>> readAllTasks() async {
     final db = await instance.database;
 
-    // Get all tasks
+    //Get all tasks
     final tasksResult = await db.query('tasks', orderBy: 'id ASC');
     List<Task> tasks = tasksResult.map((json) => Task.fromMap(json)).toList();
 
-    // Get subtasks for each task
+    //Get subtasks for each task
     for (var task in tasks) {
       final subtasksResult = await db.query(
         'subtasks',
         where: 'taskId = ?',
         whereArgs: [task.id],
       );
-      task.subtasks = subtasksResult.map((json) => SubTask.fromMap(json)).toList();
+      task.subtasks = subtasksResult
+          .map((json) => SubTask.fromMap(json))
+          .toList();
     }
 
     return tasks;
   }
 
-  // Update a task
+  //Update a task
   Future<int> updateTask(Task task) async {
     final db = await instance.database;
     return db.update(
@@ -101,7 +99,7 @@ class DatabaseHelper {
     );
   }
 
-  // Update a subtask
+  //Update a subtask
   Future<int> updateSubtask(SubTask subtask) async {
     final db = await instance.database;
     return db.update(
@@ -112,36 +110,24 @@ class DatabaseHelper {
     );
   }
 
-  // Delete a task and its subtasks
+  //Delete a task and its subtasks
   Future<int> deleteTask(int id) async {
     final db = await instance.database;
-    
-    // Delete subtasks first
-    await db.delete(
-      'subtasks',
-      where: 'taskId = ?',
-      whereArgs: [id],
-    );
 
-    // Delete task
-    return await db.delete(
-      'tasks',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    //Delete subtasks first
+    await db.delete('subtasks', where: 'taskId = ?', whereArgs: [id]);
+
+    //Delete task
+    return await db.delete('tasks', where: 'id = ?', whereArgs: [id]);
   }
 
-  // Delete a specific subtask
+  //Delete a specific subtask
   Future<int> deleteSubtask(int id) async {
     final db = await instance.database;
-    return await db.delete(
-      'subtasks',
-      where: 'id = ?',
-      whereArgs: [id],
-    );
+    return await db.delete('subtasks', where: 'id = ?', whereArgs: [id]);
   }
 
-  // Create a new subtask
+  //Create a new subtask
   Future<SubTask> createSubtask(SubTask subtask) async {
     final db = await instance.database;
     final subtaskId = await db.insert('subtasks', subtask.toMap());
@@ -149,7 +135,7 @@ class DatabaseHelper {
     return subtask;
   }
 
-  // Get subtasks for a specific task
+  //Get subtasks for a specific task
   Future<List<SubTask>> getSubtasksForTask(int taskId) async {
     final db = await instance.database;
     final result = await db.query(
@@ -160,7 +146,7 @@ class DatabaseHelper {
     return result.map((json) => SubTask.fromMap(json)).toList();
   }
 
-  // Close database
+  //Close database
   Future close() async {
     final db = await instance.database;
     db.close();

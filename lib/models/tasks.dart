@@ -1,7 +1,7 @@
 import 'subtasks.dart';
 
 class Task {
-  int? id;  // Database ID
+  int? id; //Database ID
   String title;
   List<SubTask> subtasks;
   bool isExpanded;
@@ -13,7 +13,7 @@ class Task {
     this.isExpanded = false,
   });
 
-  // Calculate completion percentage
+  //Calculate completion percentage
   double get progress {
     if (subtasks.isEmpty) return 0.0;
     int completed = subtasks.where((st) => st.isCompleted).length;
@@ -22,20 +22,13 @@ class Task {
 
   bool get isFullyCompleted => subtasks.every((st) => st.isCompleted);
 
-  // Convert Task to Map for database (without subtasks)
+  //Convert Task to Map for database (without subtasks)
   Map<String, dynamic> toMap() {
-    return {
-      'id': id,
-      'title': title,
-    };
+    return {'id': id, 'title': title};
   }
 
-  // Create Task from Map (without subtasks)
+  //Create Task from Map (without subtasks)
   factory Task.fromMap(Map<String, dynamic> map) {
-    return Task(
-      id: map['id'],
-      title: map['title'],
-      subtasks: [],
-    );
+    return Task(id: map['id'], title: map['title'], subtasks: []);
   }
 }

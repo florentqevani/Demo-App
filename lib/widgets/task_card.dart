@@ -25,14 +25,14 @@ class TaskCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Column(
         children: [
-          // Main task header - clickable to expand/collapse
+          //Main task header - clickable to expand/collapse
           InkWell(
             onTap: onToggleExpansion,
             child: Padding(
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  // Expand/collapse icon
+                  //Expand/collapse icon
                   Icon(
                     task.isExpanded
                         ? Icons.keyboard_arrow_down
@@ -41,7 +41,7 @@ class TaskCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
 
-                  // Task title and progress
+                  //Task title and progress
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,14 +84,14 @@ class TaskCard extends StatelessWidget {
                     ),
                   ),
 
-                  // Edit button
+                  //Edit button
                   IconButton(
                     icon: const Icon(Icons.edit_outlined, color: Colors.blue),
                     onPressed: onEdit,
                     tooltip: 'Edit Task',
                   ),
 
-                  // Delete button
+                  //Delete button
                   IconButton(
                     icon: const Icon(Icons.delete_outline, color: Colors.red),
                     onPressed: onDelete,
@@ -102,7 +102,7 @@ class TaskCard extends StatelessWidget {
             ),
           ),
 
-          // Subtasks - shown when expanded
+          //Subtasks - shown when expanded
           if (task.isExpanded)
             Container(
               color: Colors.grey[100],

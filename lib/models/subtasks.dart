@@ -1,6 +1,6 @@
 class SubTask {
-  int? id;  // Database ID
-  int? taskId;  // Foreign key to task
+  int? id; //Database ID
+  int? taskId; //Foreign key to task
   String title;
   bool isCompleted;
 
@@ -11,7 +11,7 @@ class SubTask {
     this.isCompleted = false,
   });
 
-  // Convert SubTask to Map for database
+  //Convert SubTask to Map for database
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -21,7 +21,7 @@ class SubTask {
     };
   }
 
-  // Create SubTask from Map
+  //Create SubTask from Map
   factory SubTask.fromMap(Map<String, dynamic> map) {
     return SubTask(
       id: map['id'],

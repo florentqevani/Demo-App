@@ -17,7 +17,8 @@ class _AddTaskPageState extends State<AddTaskPage> {
   @override
   void initState() {
     super.initState();
-    // Start with one empty subtask field
+
+    //Start with one empty subtask field
     _addSubtaskField();
   }
 
@@ -45,19 +46,19 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
   void _saveTask() {
     if (_formKey.currentState!.validate()) {
-      // Create subtasks from non-empty fields
+      //Create subtasks from non-empty fields
       List<SubTask> subtasks = _subtaskControllers
           .where((controller) => controller.text.trim().isNotEmpty)
           .map((controller) => SubTask(title: controller.text.trim()))
           .toList();
 
-      // Create the task
+      //Create the task
       Task newTask = Task(
         title: _taskTitleController.text.trim(),
         subtasks: subtasks,
       );
 
-      // Return to previous page with the new task
+      //Return to previous page with the new task
       Navigator.pop(context, newTask);
     }
   }
@@ -80,7 +81,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            // Task title field
+            //Task title field
             TextFormField(
               controller: _taskTitleController,
               decoration: const InputDecoration(
@@ -100,16 +101,13 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
             const SizedBox(height: 24),
 
-            // Subtasks section
+            //Subtasks section
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
                   'Subtasks',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton.icon(
                   onPressed: _addSubtaskField,
@@ -121,7 +119,7 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
             const SizedBox(height: 8),
 
-            // Subtask fields
+            //Subtask fields
             ..._subtaskControllers.asMap().entries.map((entry) {
               int index = entry.key;
               TextEditingController controller = entry.value;
@@ -137,15 +135,19 @@ class _AddTaskPageState extends State<AddTaskPage> {
                           labelText: 'Subtask ${index + 1}',
                           hintText: 'Enter subtask name',
                           border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.subdirectory_arrow_right),
+                          prefixIcon: const Icon(
+                            Icons.subdirectory_arrow_right,
+                          ),
                         ),
                         textCapitalization: TextCapitalization.sentences,
                       ),
                     ),
                     const SizedBox(width: 8),
                     IconButton(
-                      icon: const Icon(Icons.remove_circle_outline,
-                          color: Colors.red),
+                      icon: const Icon(
+                        Icons.remove_circle_outline,
+                        color: Colors.red,
+                      ),
                       onPressed: _subtaskControllers.length > 1
                           ? () => _removeSubtaskField(index)
                           : null,
@@ -157,16 +159,13 @@ class _AddTaskPageState extends State<AddTaskPage> {
 
             const SizedBox(height: 24),
 
-            // Save button
+            //Save button
             ElevatedButton(
               onPressed: _saveTask,
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.all(16),
               ),
-              child: const Text(
-                'Save Task',
-                style: TextStyle(fontSize: 16),
-              ),
+              child: const Text('Save Task', style: TextStyle(fontSize: 16)),
             ),
           ],
         ),
