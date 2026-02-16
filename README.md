@@ -20,8 +20,10 @@ A Flutter application for tracking tasks and subtasks with visual progress indic
 
 ## Screenshots
 
-<img width="150" height="300" alt="homepage" src="https://github.com/user-attachments/assets/b3f017a4-66c9-46e9-8170-468662794377" />
+<img width="450" height="819" alt="HomePage" src="https://github.com/user-attachments/assets/ec203e41-443e-43a4-8d5c-3409ad26f8db" />
 
-<img width="150" height="300" alt="add task" src="https://github.com/user-attachments/assets/b41328c7-62ee-49d7-b22e-41a4b96ddf10" />
+<img width="397" height="808" alt="Add Task" src="https://github.com/user-attachments/assets/0c62a16a-c73e-4a71-bd86-f851b55a4140" />
 
-<img width="150" height="300" alt="edit task" src="https://github.com/user-attachments/assets/7daa254c-b789-4ed2-8bb2-0e8f1ce59234" />
+<img width="407" height="802" alt="Edit Task" src="https://github.com/user-attachments/assets/bdf7f104-4423-416c-87f3-00740cc19b2c" />
+
+
