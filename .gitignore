@@ -11,6 +11,9 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+firebase.json
+.metadata
+.gitignore
 
 # IntelliJ related
 *.iml
