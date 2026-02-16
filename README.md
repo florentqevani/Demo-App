@@ -1,4 +1,4 @@
-# Task Progress Tracker
+# Demo Flutter app
 
 A Flutter application for tracking tasks and subtasks with visual progress indicators.
 
